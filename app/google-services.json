@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "345596727379",
+    "project_id": "codecoach-a76de",
+    "storage_bucket": "codecoach-a76de.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:345596727379:android:7a5bbe4d659b41a035b6a6",
+        "android_client_info": {
+          "package_name": "com.codecoach.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_8-C_yVsIDLEmTmcfNdDcP2kJxcAiGcI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
