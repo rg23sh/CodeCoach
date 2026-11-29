@@ -1,6 +1,13 @@
 
 package com.codecoach.app.feedback;
 
+import com.google.firebase.functions.FirebaseFunctions;
+import com.google.firebase.functions.FirebaseFunctionsException;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+
 public class OpenAIRepository {
 
     private final FirebaseFunctions functions;
