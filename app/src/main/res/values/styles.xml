@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<!-- For the heading at the top -->
+    <style name="TitleText">
+    <item name="android:textSize">@dimen/title_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- text and input -->
+    <style name="BodyText">
+        <item name="android:textSize">@dimen/body_size</item>
+    </style>
+
+    <!-- input area and buttons stack -->
+    <style name="FormItem" parent="BodyText">
+        <item name="android:layout_marginTop">@dimen/field_margin</item>
+    </style>
+    </resources>

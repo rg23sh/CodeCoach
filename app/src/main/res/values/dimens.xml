@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+ <dimen name="screen_padding">24dp</dimen>
+    <dimen name="field_margin">12dp</dimen>
+    <dimen name="section_margin">24dp</dimen>
+    <dimen name="title_size">28sp</dimen>
+    <dimen name="body_size">16sp</dimen>
+</resources>
