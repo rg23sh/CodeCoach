@@ -1,3 +1,4 @@
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.gms.google-services")
@@ -23,10 +24,11 @@ android {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                packageScope = setOf("androidx.**", "kotlin.**")
             }
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -34,14 +36,13 @@ android {
 }
 
 dependencies {
-    // Single Firebase BOM (must come first; it controls all Firebase versions below)
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
 
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
-    implementation(libs.recyclerview)   // Member 5: history list
+    implementation(libs.recyclerview)
 
     // Firebase Authentication
     implementation("com.google.firebase:firebase-auth")
@@ -55,6 +56,15 @@ dependencies {
     // Cloud Functions
     implementation("com.google.firebase:firebase-functions")
 
+    // Firebase AI Logic
+    implementation("com.google.firebase:firebase-ai")
+    debugImplementation("com.google.firebase:firebase-appcheck-debug")
+
+    // Java support for Firebase AI
+    implementation("com.google.guava:guava:31.0.1-android")
+    implementation("org.reactivestreams:reactive-streams:1.0.4")
+
+    // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

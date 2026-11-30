@@ -1,53 +1,53 @@
-﻿# CodeCoach - Member 4: OpenAI Integration
+﻿# CodeCoach - Member 4: AI Integration
 
 ## Developer
 Syed Ahmed
 
-## Implemented Features
-- OpenAI Responses API integration
-- Firebase Cloud Functions backend
-- Logic and algorithm analysis
-- Time and space complexity estimation
+## Implementation
+The original OpenAI backend has been preserved.
+The active Android implementation uses Firebase
+AI Logic with the Gemini Developer API to support
+the free Firebase Spark plan.
+
+## Features
+- Real-time AI-assisted Java code analysis
+- Logic and algorithm evaluation
+- Time complexity estimation
+- Space complexity estimation
 - Edge case identification
-- Code readability analysis
+- Code readability evaluation
 - Improvement recommendations
 - Submission validation
-- Secure API key handling
-- AI feedback screen
+- Structured JSON feedback
+- Scrollable feedback screen
 - Loading, retry and error handling
-
-## Testing
-- Backend unit tests: 17 passed, 0 failed
-- Android debug build: Successful
-- Backend module loading: Successful
-
-## Member 3 Integration
-Launch FeedbackActivity with Intent extras:
-- question
-- sourceCode
-
-## Member 5 Integration
-Firebase callable function: analyzeCode
-Region: us-central1
-
-EvaluationResult.toMap() provides feedback
-in a Firestore-compatible format.
-
-## Deployment Requirements
-- Node.js 22
-- Shared Firebase project
-- Firebase Authentication
-- Firebase Blaze plan
-- OpenAI API billing
-- Firebase secret named OPENAI_API_KEY
-
-Never commit API keys to GitHub.
-
-## Pending Integration
-- Firebase Cloud Function deployment
-- Live OpenAI API testing
+- Firebase App Check for debug testing
 - Code editor integration
-- Submission history integration
+
+## Testing Results
+- Original backend unit tests: 17/17 passed
+- Android application build: Successful
+- Live Gemini API connection: Successful
+- Correct Java solution evaluation: Successful
+- Incorrect Java solution evaluation: Successful
+- All six feedback categories: Working
+
+## Configuration
+Firebase project: codecoach-a76de
+Firebase plan: Spark
+Android package: com.codecoach.app
+
+Developers need the shared google-services.json
+configuration file and their own authorized App Check
+debug token for emulator testing.
+
+Never commit debug tokens or private API keys.
+
+## Remaining Group Integration
+- Application navigation
+- Firestore submission history
+- Production App Check configuration
+- Approval of the change from OpenAI to Gemini
 
 AI feedback is based on static analysis.
-Submitted code is not compiled or executed.
+Submitted Java code is not compiled or executed.
