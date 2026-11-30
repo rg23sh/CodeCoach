@@ -41,6 +41,14 @@
         <activity
             android:name=".authentication.RegisterActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".questions.QuestionListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".questions.QuestionDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
