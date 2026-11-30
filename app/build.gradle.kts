@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation(libs.recyclerview)   // Member 5: history list
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     // Firebase Authentication
     implementation("com.google.firebase:firebase-auth")

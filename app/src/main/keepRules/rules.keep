@@ -10,3 +10,8 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+# Member 5: Firestore turns documents into these classes using reflection,
+# so R8 must not rename or remove their fields/getters/setters.
+-keep class com.codecoach.app.data.SubmissionRecord { *; }
+-keepattributes Signature,*Annotation*
