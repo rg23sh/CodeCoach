@@ -41,6 +41,14 @@
         <activity
             android:name=".authentication.RegisterActivity"
             android:exported="false" />
+
+        <!-- Member 5: Submission history -->
+        <activity
+            android:name=".history.SubmissionHistoryActivity"
+            android:exported="false" />
+        <activity
+            android:name=".history.SubmissionDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

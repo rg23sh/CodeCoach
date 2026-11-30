@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.codecoach.app"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation(libs.recyclerview)   // Member 5: history list
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     // Firebase Authentication
     implementation("com.google.firebase:firebase-auth")
