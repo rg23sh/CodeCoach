@@ -7,6 +7,8 @@ import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
+import com.codecoach.app.feedback.FeedbackActivity;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -84,46 +86,41 @@ public class CodeEditorActivity extends AppCompatActivity {
         starterCode = getIntent().getStringExtra(EXTRA_STARTER_CODE);
     }
 
+
     private void submitCode() {
+
         String code = codeInput.getText().toString();
 
-        String error = SubmissionValidator.validate(code, starterCode);
+        String error = SubmissionValidator.validate(
+                code, starterCode
+        );
+
         if (error != null) {
             errorText.setText(error);
             errorText.setVisibility(View.VISIBLE);
             return;
         }
+
         errorText.setVisibility(View.GONE);
 
-        Submission submission = new Submission(questionId, title, description, code,
-                System.currentTimeMillis());
+        Intent intent = new Intent(
+                CodeEditorActivity.this,
+                FeedbackActivity.class
+        );
 
-        setLoading(true);
-        submissionService.submit(submission, new SubmissionService.Callback() {
-            @Override
-            public void onSuccess(String feedback) {
-                if (isFinishing()) {
-                    return;
-                }
-                setLoading(false);
-                new AlertDialog.Builder(CodeEditorActivity.this)
-                        .setTitle("AI Feedback")
-                        .setMessage(feedback)
-                        .setPositiveButton("OK", null)
-                        .show();
-            }
+        intent.putExtra(
+                FeedbackActivity.EXTRA_QUESTION,
+                title + "\n\n" + description
+        );
 
-            @Override
-            public void onError(String message) {
-                if (isFinishing()) {
-                    return;
-                }
-                setLoading(false);
-                Toast.makeText(CodeEditorActivity.this, "Submission failed: " + message,
-                        Toast.LENGTH_LONG).show();
-            }
-        });
+        intent.putExtra(
+                FeedbackActivity.EXTRA_SOURCE_CODE,
+                code
+        );
+
+        startActivity(intent);
     }
+
 
     private void setLoading(boolean loading) {
         progressBar.setVisibility(loading ? View.VISIBLE : View.GONE);
