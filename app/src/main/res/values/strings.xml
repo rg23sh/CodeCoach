@@ -2,20 +2,22 @@
     <string name="app_name">CodeCoach</string>
 
     <!-- Login -->
-    <string name="login_subtitle">Sign in to continue practising</string>
-    <string name="action_login">Log in</string>
-    <string name="action_go_register">Create an account</string>
+    <string name="login_subtitle">Your AI-powered coding interview practice</string>
+    <string name="action_login">Login</string>
+    <string name="action_go_register">Don\'t have an account? Sign up</string>
+    <string name="label_email">Email Address</string>
+    <string name="label_password">Password</string>
 
     <!-- Registration -->
     <string name="register_title">Create account</string>
     <string name="register_subtitle">Start improving your coding skills</string>
     <string name="action_register">Register</string>
-    <string name="action_go_login">Back to log in</string>
+    <string name="action_go_login">Already have an account? Log in</string>
 
     <!-- Hints -->
-    <string name="hint_email">Email</string>
-    <string name="hint_password">Password</string>
-    <string name="hint_confirm_password">Confirm password</string>
+    <string name="hint_email">you@example.com</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="hint_confirm_password">Confirm your password</string>
 
     <!-- Form messages -->
     <string name="error_email_required">Please enter your email</string>
@@ -28,9 +30,11 @@
     <string name="error_screen_missing">This screen is not available yet</string>
 
     <!-- Dasboard -->
-    <string name="dashboard_welcome">Welcome,</string>
-    <string name="dashboard_subtitle">What would you like to do?</string>
+    <string name="dashboard_welcome">Hello,</string>
+    <string name="dashboard_subtitle">Keep practising and improve your coding skills.</string>
+    <string name="dashboard_tip">Tip: solving one question a day is the best way to get ready for interviews.</string>
     <string name="action_questions">Practice Questions</string>
+    <string name="action_browse">Browse Questions  →</string>
     <string name="action_history">Submission History</string>
     <string name="action_logout">Log out</string>
 </resources>

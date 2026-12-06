@@ -34,21 +34,27 @@ android {
 }
 
 dependencies {
+    // Single Firebase BOM (must come first; it controls all Firebase versions below)
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
     implementation(libs.recyclerview)   // Member 5: history list
-    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+
     // Firebase Authentication
     implementation("com.google.firebase:firebase-auth")
 
     // Cloud Firestore
     implementation("com.google.firebase:firebase-firestore")
 
+    // Analytics
     implementation("com.google.firebase:firebase-analytics")
-    implementation(platform("com.google.firebase:firebase-bom:34.0.0"))
+
+    // Cloud Functions
     implementation("com.google.firebase:firebase-functions")
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

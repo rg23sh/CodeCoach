@@ -12,6 +12,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.codecoach.app.R;
+import com.codecoach.app.questions.DifficultyHelper;
 
 public class CodeEditorActivity extends AppCompatActivity {
 
@@ -50,7 +51,8 @@ public class CodeEditorActivity extends AppCompatActivity {
         submitButton = findViewById(R.id.submitButton);
 
         titleText.setText(title);
-        difficultyText.setText("Difficulty: " + difficulty);
+        // Shows the difficulty as a coloured tag
+        DifficultyHelper.applyChip(difficultyText, difficulty);
         descriptionText.setText(description);
 
         if (savedInstanceState == null) {

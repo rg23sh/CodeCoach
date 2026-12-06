@@ -1,8 +1,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Same as the day theme so the app looks the same in dark mode -->
     <style name="Base.Theme.CodeCoach" parent="Theme.AppCompat.Light.DarkActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/navy</item>
+        <item name="colorPrimaryDark">@color/navy_dark</item>
+        <item name="colorAccent">@color/blue</item>
+        <item name="android:windowBackground">@color/page_bg</item>
     </style>
-
 </resources>
