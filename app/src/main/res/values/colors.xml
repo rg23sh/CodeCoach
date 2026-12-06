@@ -2,4 +2,32 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Main app colours -->
+    <color name="navy">#0D3B66</color>
+    <color name="navy_dark">#082A4A</color>
+    <color name="blue">#1A6BFF</color>
+    <color name="page_bg">#F4F7FB</color>
+    <color name="text_dark">#0F1B3D</color>
+    <color name="text_gray">#5B6B8A</color>
+    <color name="border">#D5DEEB</color>
+
+    <!-- Difficulty chips -->
+    <color name="easy_bg">#D9F5E3</color>
+    <color name="easy_text">#1B7F3B</color>
+    <color name="medium_bg">#FFE9B0</color>
+    <color name="medium_text">#9A5B00</color>
+    <color name="hard_bg">#FFD6D6</color>
+    <color name="hard_text">#B42318</color>
+
+    <!-- Feedback card colours -->
+    <color name="card_red">#FDECEC</color>
+    <color name="card_blue">#EAF2FF</color>
+    <color name="card_amber">#FFF6E0</color>
+    <color name="card_green">#E6F7EC</color>
+    <color name="card_gray">#EEF1F6</color>
+    <color name="title_red">#C62828</color>
+    <color name="title_blue">#1A5FE0</color>
+    <color name="title_amber">#E07B00</color>
+    <color name="title_green">#1B7F3B</color>
 </resources>

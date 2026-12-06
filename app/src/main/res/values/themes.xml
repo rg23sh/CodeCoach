@@ -1,8 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.CodeCoach" parent="Theme.AppCompat.Light.DarkActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/navy</item>
+        <item name="colorPrimaryDark">@color/navy_dark</item>
+        <item name="colorAccent">@color/blue</item>
+        <item name="android:windowBackground">@color/page_bg</item>
     </style>
     <style name="Theme.CodeCoach" parent="Base.Theme.CodeCoach" />
+
+    <!-- Same theme but without the top bar (used by login, register and history) -->
+    <style name="Theme.CodeCoach.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
 </resources>

@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.codecoach.app.R;
 import com.codecoach.app.data.SubmissionRecord;
+import com.codecoach.app.questions.DifficultyHelper;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -57,8 +58,8 @@ public class SubmissionAdapter extends RecyclerView.Adapter<SubmissionAdapter.Vi
         holder.date.setText(formatDate(s.getSubmittedAt()));
 
         String difficulty = textOr(s.getDifficulty(), "-");
-        holder.difficulty.setText(difficulty);
-        holder.difficulty.setTextColor(difficultyColor(difficulty));
+        // Shows the difficulty as a coloured tag (green / orange / red)
+        DifficultyHelper.applyChip(holder.difficulty, difficulty);
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {

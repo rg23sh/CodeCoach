@@ -16,7 +16,8 @@
 
         <activity
             android:name=".feedback.FeedbackActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:label="AI Feedback" />
 
         <activity
             android:name=".MainActivity"
@@ -33,30 +34,37 @@
         <activity
             android:name=".editor.CodeEditorActivity"
             android:exported="false"
+            android:label="Solve Question"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".authentication.LoginActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.CodeCoach.NoActionBar" />
         <activity
             android:name=".authentication.RegisterActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.CodeCoach.NoActionBar" />
 
         <!-- Member 5: Submission history -->
         <activity
             android:name=".history.SubmissionHistoryActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.CodeCoach.NoActionBar" />
         <activity
             android:name=".history.SubmissionDetailActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.CodeCoach.NoActionBar" />
 
         <activity
             android:name=".questions.QuestionListActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:label="Questions" />
 
         <activity
             android:name=".questions.QuestionDetailActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:label="Question" />
     </application>
 
 </manifest>

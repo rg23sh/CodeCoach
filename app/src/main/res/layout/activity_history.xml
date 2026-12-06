@@ -18,12 +18,12 @@
 
     <TextView
         android:id="@+id/textHistoryTitle"
+        style="@style/TitleText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:text="Submission History"
-        android:textSize="22sp"
-        android:textStyle="bold"
+        android:text="My Submissions"
+        android:textSize="24sp"
         app:layout_constraintBottom_toBottomOf="@id/buttonBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/buttonBack"
@@ -52,12 +52,12 @@
 
     <TextView
         android:id="@+id/textEmptyHistory"
+        style="@style/BodyText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:padding="24dp"
         android:text="No submissions yet."
-        android:textSize="16sp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

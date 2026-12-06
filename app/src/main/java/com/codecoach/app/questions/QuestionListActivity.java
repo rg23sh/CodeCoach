@@ -28,9 +28,8 @@ public class QuestionListActivity extends AppCompatActivity {
 
     private final List<Question> allQuestions = new ArrayList<>();
     private final List<Question> displayedQuestions = new ArrayList<>();
-    private final List<String> questionNames = new ArrayList<>();
 
-    private ArrayAdapter<String> adapter;
+    private QuestionAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,12 +43,9 @@ public class QuestionListActivity extends AppCompatActivity {
 
         repository = new QuestionRepository();
 
-        // Create the list adapter once; filterQuestions() only changes its data
-        adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                questionNames
-        );
+        // Create the list adapter once; filterQuestions() only changes its data.
+        // QuestionAdapter draws each question as a card (item_question.xml)
+        adapter = new QuestionAdapter(this, displayedQuestions);
         questionList.setAdapter(adapter);
 
         setupDifficultyFilter();
@@ -166,7 +162,6 @@ public class QuestionListActivity extends AppCompatActivity {
         }
 
         displayedQuestions.clear();
-        questionNames.clear();
 
         for (Question question : allQuestions) {
 
@@ -174,12 +169,6 @@ public class QuestionListActivity extends AppCompatActivity {
                     || difficulty.equalsIgnoreCase(question.getDifficulty())) {
 
                 displayedQuestions.add(question);
-
-                questionNames.add(
-                        question.getTitle()
-                                + "\nDifficulty: " + question.getDifficulty()
-                                + " | Category: " + question.getCategory()
-                );
             }
         }
 
