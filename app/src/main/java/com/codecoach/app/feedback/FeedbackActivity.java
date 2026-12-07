@@ -7,6 +7,8 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import com.codecoach.app.data.FirebaseRepository;
+import com.codecoach.app.data.SubmissionRecord;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -114,6 +116,7 @@ public class FeedbackActivity extends AppCompatActivity {
 
                                 if (!isFinishing() && !isDestroyed()) {
                                     displayFeedback(result);
+                                    saveToHistory(result);   // Member 5: save to Submission History
                                 }
                             });
                         }
@@ -165,5 +168,36 @@ public class FeedbackActivity extends AppCompatActivity {
         tvStatus.setText(message);
 
         btnRetry.setVisibility(View.VISIBLE);
+    }
+    /** Member 5: saves the submission and AI feedback to Submission History. */
+    private void saveToHistory(EvaluationResult result) {
+        if (result == null) {
+            return;
+        }
+
+        // The question extra is "title + description", so the first line is the title
+        String title = question;
+        if (title != null && title.contains("\n")) {
+            title = title.substring(0, title.indexOf("\n"));
+        }
+
+        SubmissionRecord record = new SubmissionRecord(null, title, null, sourceCode);
+        record.setLogicFeedback(result.getLogic());
+        record.setComplexityFeedback("Time: " + result.getTimeComplexity()
+                + "\nSpace: " + result.getSpaceComplexity());
+        record.setEdgeCaseFeedback(result.getEdgeCases());
+        record.setReadabilityFeedback(result.getReadability());
+        record.setSuggestions(result.getRecommendations());
+
+        FirebaseRepository.getInstance().saveSubmission(record,
+                new FirebaseRepository.ResultCallback<String>() {
+                    @Override
+                    public void onSuccess(String id) { }
+
+                    @Override
+                    public void onFailure(String error) {
+                        // Feedback is still shown even if saving fails, so no crash
+                    }
+                });
     }
 }
