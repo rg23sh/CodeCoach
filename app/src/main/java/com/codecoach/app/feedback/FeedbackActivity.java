@@ -84,22 +84,55 @@ public class FeedbackActivity extends AppCompatActivity {
         btnBack = findViewById(R.id.btnBack);
     }
 
-    private void analyzeSubmission() {
+    private final android.os.Handler timeoutHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
 
-        if (isAnalyzing) {
+    private int analysisAttempt = 0;
+
+    private boolean hasInternet() {
+        android.net.ConnectivityManager manager =
+                (android.net.ConnectivityManager)
+                getSystemService(CONNECTIVITY_SERVICE);
+
+        if (manager == null) return false;
+
+        android.net.Network network = manager.getActiveNetwork();
+        if (network == null) return false;
+
+        android.net.NetworkCapabilities capabilities =
+                manager.getNetworkCapabilities(network);
+
+        return capabilities != null
+                && capabilities.hasCapability(
+                    android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                && capabilities.hasCapability(
+                    android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+    }
+
+    private void analyzeSubmission() {
+        if (isAnalyzing) return;
+
+        if (!hasInternet()) {
+            showError("No internet connection. Reconnect and press Retry.");
             return;
         }
 
         isAnalyzing = true;
+        final int attempt = ++analysisAttempt;
 
         progressBar.setVisibility(View.VISIBLE);
         feedbackContainer.setVisibility(View.GONE);
         btnRetry.setVisibility(View.GONE);
-
         tvStatus.setText("Analyzing your Java solution...");
 
-        try {
+        timeoutHandler.postDelayed(() -> {
+            if (isAnalyzing && attempt == analysisAttempt
+                    && !isFinishing() && !isDestroyed()) {
+                showError("Request timed out. Check your internet and retry.");
+            }
+        }, 30000L);
 
+        try {
             if (repository == null) {
                 repository = new OpenAIRepository();
             }
@@ -108,35 +141,42 @@ public class FeedbackActivity extends AppCompatActivity {
                     question,
                     sourceCode,
                     new OpenAIRepository.EvaluationCallback() {
-
                         @Override
                         public void onSuccess(EvaluationResult result) {
-
                             runOnUiThread(() -> {
+                                if (isFinishing() || isDestroyed()
+                                        || !isAnalyzing
+                                        || attempt != analysisAttempt) return;
 
-                                if (!isFinishing() && !isDestroyed()) {
-                                    displayFeedback(result);
-                                    saveToHistory(result);   // Member 5: save to Submission History
-                                }
+                                timeoutHandler.removeCallbacksAndMessages(null);
+                                displayFeedback(result);
+                                saveToHistory(result);
                             });
                         }
 
                         @Override
                         public void onError(String message) {
-
                             runOnUiThread(() -> {
+                                if (isFinishing() || isDestroyed()
+                                        || !isAnalyzing
+                                        || attempt != analysisAttempt) return;
 
-                                if (!isFinishing() && !isDestroyed()) {
-                                    showError(message);
-                                }
+                                timeoutHandler.removeCallbacksAndMessages(null);
+                                showError(message);
                             });
                         }
                     });
-
         } catch (Exception exception) {
-
-            showError("AI service is not configured or available.");
+            timeoutHandler.removeCallbacksAndMessages(null);
+            showError("AI service is unavailable. Please retry.");
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        timeoutHandler.removeCallbacksAndMessages(null);
+        analysisAttempt++;
+        super.onDestroy();
     }
 
     private void displayFeedback(EvaluationResult result) {
